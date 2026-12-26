@@ -16,6 +16,9 @@
         {% if date_source_models is string %}
             {% set date_source_models = [date_source_models] %}
         {% endif %}
+        {% if date_source_models | length == 0 %}
+            {{ exceptions.raise_compiler_error("insert_by_timeperiod requires at least one model in date_source_models when start_date is not set.") }}
+        {% endif %}
         {% set query_sql %}
             WITH stage AS (
             {% for source_model in date_source_models %}
